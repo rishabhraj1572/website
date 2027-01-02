@@ -354,9 +354,9 @@ differently the `nftables` mode:
   `--iptables-localhost-nodeports false` option is not passed), then
   Services of `type: NodePort` are reachable even on "localhost" (`127.0.0.1`).
   Originally, in `nftables` mode, this did not work. However, in
-  Kubernetes {{< skew currentVersion >}}, you can enable localhost
-  NodePorts in `nftables` mode by enabling the
-  `KubeProxyNFTablesLocalhostNodePorts` feature gate, and setting
+  Kubernetes {{< skew currentVersion >}}, the `KubeProxyNFTablesLocalhostNodePorts`
+  feature gate is enabled by default. To make TCP NodePorts reachable
+  on localhost in `nftables` mode, set
   `--nodeport-addresses` to `primary,localhost` rather than the
   default value of `primary`.
 
